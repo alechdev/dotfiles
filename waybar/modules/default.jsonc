@@ -1,0 +1,47 @@
+{
+	"clock": {
+		"format": "{:%H\n%M}",
+		"tooltip-format": "<tt><small>{calendar}</small></tt>",
+		"calendar": {
+			"mode": "month",
+			"mode-mon-col": 3,
+			"weeks-pos": "right",
+			"on-scroll": 1,
+			"on-click-right": "mode",
+			"format": {
+				"today": "<span color='#a6e3a1'><b><u>{}</u></b></span>"
+			}
+		}
+	},
+	"cpu": {
+		"format": "{usage}",
+		"interval": 1
+	},
+	"memory": {
+		"format": "{used:1.0001f}",
+		"interval": 1
+	},
+	"network": {
+		"interval": 1,
+		"format-disconnected": "⚠",
+		"format": "↓ {bandwidthDownBytes}",
+		"max-length": 10,
+		"rotate": 90
+	},
+	"network-upload": {
+		"interval": 1,
+		"format-disconnected": "⚠",
+		"format": "↑ {bandwidthUpBytes}B/s",
+		"max-length": 10
+	},
+	"pulseaudio": {
+		"format": "{icon}   {volume}% {format_source}",
+		"format-muted": "sound muted /  {format_source}",
+		"format-source": " {volume}%",
+		"format-source-muted": " mic muted",
+		"format-icons": {
+			"default": ["", "", ""]
+		},
+		"on-click": "pavucontrol"
+	}
+}

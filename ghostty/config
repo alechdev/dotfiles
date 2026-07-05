@@ -1,0 +1,31 @@
+# Behavior
+copy-on-select = clipboard
+clipboard-read = allow
+clipboard-write = allow
+focus-follows-mouse = true
+app-notifications = no-clipboard-copy
+
+# Look
+font-family = Berkeley Mono Variable
+font-variation = wght=600
+font-variation-italic = slnt=-12
+font-variation-bold-italic = wght=700
+font-variation-bold-italic = slnt=-12
+adjust-cell-width = -1
+cursor-style-blink = true
+theme = Synthwave Everything
+gtk-custom-css = /home/alejandro/.config/ghostty/gtk.css
+window-theme = dark
+window-decoration = false
+window-padding-x = 0
+window-padding-y = 0
+
+# keybindings
+keybind = alt+d=new_split:right
+keybind = alt+left_bracket=goto_split:previous
+keybind = alt+right_bracket=goto_split:next
+
+keybind = ctrl+shift+minus=decrease_font_size:1
+keybind = ctrl+shift+plus=increase_font_size:1
+keybind = ctrl+shift+backspace=reset_font_size
+keybind = ctrl+shift+f5=reload_config

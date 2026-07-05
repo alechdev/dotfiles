@@ -1,0 +1,1 @@
+/home/alejandro/dev/of-lobbies/waybar/of_status.sh

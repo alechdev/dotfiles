@@ -1,0 +1,27 @@
+{
+  "group/group-power": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 200,
+      "children-class": "not-power",
+      "transition-left-to-right": false,
+    },
+    "modules": ["custom/power", "custom/reboot"],
+  },
+  "custom/reboot": {
+    "format": "󰜉",
+    "tooltip": false,
+    "on-click": "reboot",
+  },
+  "custom/power": {
+    "format": "",
+    "tooltip": false,
+    "on-click": "shutdown now",
+  },
+  "custom/player": {
+    "exec": "~/.config/waybar/scripts/get_player_status.sh",
+    "format": "{}",
+    "interval": 1,
+    "max-length": 50,
+  },
+}

@@ -1,0 +1,29 @@
+{
+  "sway/window": {
+    "rotate": 90,
+    "max-length": 30,
+  },
+  "sway/language": {
+    "format": "{}",
+    "on-click": "swaymsg input type:keyboard xkb_switch_layout next",
+  },
+  "sway/workspaces": {
+    "format": "{icon}",
+    "format-icons": {
+      "default": "",
+      "focused": " ",
+    },
+    "persistent-workspaces": {
+      "1": ["HDMI-A-2"],
+      "2": ["HDMI-A-2"],
+      "3": ["HDMI-A-2"],
+      "4": ["HDMI-A-2"],
+      "5": ["HDMI-A-2"],
+      "6": ["HDMI-A-1"],
+      "7": ["HDMI-A-1"],
+      "8": ["HDMI-A-1"],
+      "9": ["HDMI-A-1"],
+      "10": ["HDMI-A-1"],
+    },
+  },
+}

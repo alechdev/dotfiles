@@ -1,0 +1,113 @@
+// -*- mode: jsonc -*-
+{
+	// "layer": "top", // Waybar at top layer
+	"position": "top", // Waybar position (top|bottom|left|right)
+	"height": 12, // Waybar height (to be removed for auto height)
+	"spacing": 2,
+	// Choose the order of the modules
+	"modules-left": ["hyprland/workspaces"],
+	"modules-center": ["clock"], // , "mpris"],
+	"modules-right": [
+		"custom/of",
+		"network",
+		"pulseaudio",
+		"custom/wg",
+		"power-profiles-daemon",
+		"cpu",
+		"memory",
+		"hyprland/language",
+		"tray"
+	],
+	"tray": {
+		"icon-size": 12,
+		"spacing": 4
+	},
+	"hyprland/workspaces": {
+		"format": "{id}",
+		"sort-by": "number",
+		"move-to-monitor": true,
+		"all-outputs": false
+	},
+	"hyprland/language": {
+		"format": "{short}",
+		"format-us": "us",
+		"format-latam": "latam",
+		"on-click": "hyprctl switchxkblayout current next"
+	},
+	"clock": {
+		"interval": 1,
+		"format": "{:%H:%M:%S}",
+		"format-alt": "{:%A, %B %d, %Y (%H:%M:%S)}",
+		"tooltip-format": "<tt><small>{calendar}</small></tt>",
+		"calendar": {
+			"mode": "year",
+			"mode-mon-col": 3,
+			"weeks-pos": "right",
+			"on-scroll": 1,
+			"format": {
+				"months": "<span color='#ffead3'><b>{}</b></span>",
+				"days": "<span color='#ecc6d9'><b>{}</b></span>",
+				"weeks": "<span color='#99ffdd'><b>W{}</b></span>",
+				"weekdays": "<span color='#ffcc66'><b>{}</b></span>",
+				"today": "<span color='#ff6699'><b><u>{}</u></b></span>"
+			}
+		},
+		"actions": {
+			"on-click-right": "mode",
+			"on-scroll-up": "shift_up",
+			"on-scroll-down": "shift_down"
+		}
+	},
+	"cpu": {
+		"format": "{usage}%",
+		"tooltip": false
+	},
+	"memory": {
+		"format": "{used:0.1f}"
+	},
+	"network": {
+		// "interface": "wlp2*", // (Optional) To force the use of this interface
+		"interval": 1,
+		"format-wifi": "↑ {bandwidthUpBytes} ↓ {bandwidthDownBytes}",
+		"format-ethernet": "↑ {bandwidthUpBytes} ↓ {bandwidthDownBytes}",
+		"tooltip-format": "{ifname} via {gwaddr}",
+		"tooltip-format-wifi": "{essid} ({signalStrength}%) - {ifname} via {gwaddr}",
+		"tooltip-format-ethernet": "{ifname} via {gwaddr}",
+		"format-linked": "↑ 0 B/s ↓ 0 B/s",
+		"format-disconnected": "↑ 0 B/s ↓ 0 B/s",
+		"format-alt": "{ifname}: {ipaddr}/{cidr}"
+	},
+	"pulseaudio": {
+		// "scroll-step": 1, // %, can be a float
+		"format": "{volume}% {icon} {format_source}",
+		"format-bluetooth": "{volume}% {icon} {format_source}",
+		"format-bluetooth-muted": " {icon} {format_source}",
+		"format-muted": " {format_source}",
+		"format-source": " {volume}% ",
+		"format-source-muted": "",
+		"format-icons": {
+			"headphone": "",
+			"hands-free": "",
+			"headset": "",
+			"phone": "",
+			"portable": "",
+			"car": "",
+			"default": ["", "", ""]
+		},
+		"on-click": "pavucontrol"
+	},
+	"mpris": {
+		"player": "spotify",
+		"format": "▶ {artist} - {title}",
+		"format-paused": "⏸ {artist} - {title}",
+		"max-length": 50
+		// "ignored-players": ["firefox"]
+	},
+	"custom/of": {
+		"return-type": "json",
+		"exec": "~/.config/waybar/scripts/of_status.sh",
+		"interval": 1,
+		"signal": 9,
+		"on-click": "~/.config/waybar/scripts/of_toggle.sh"
+	}
+}
