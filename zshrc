@@ -343,5 +343,16 @@ if [[ -n "$WEZTERM_PANE" ]]; then
 fi
 
 
+# Cargo (Rust) binaries
+export PATH="$HOME/.cargo/bin:$PATH"
+
 # Added by Antigravity CLI installer
 export PATH="/home/alejandro/.local/bin:$PATH"
+
+
+
+# >>> grok installer >>>
+export PATH="$HOME/.grok/bin:$PATH"
+fpath=(~/.grok/completions/zsh $fpath)
+autoload -Uz compinit && compinit -C
+# <<< grok installer <<<

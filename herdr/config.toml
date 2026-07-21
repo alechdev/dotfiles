@@ -1,0 +1,19 @@
+[theme]
+name = "tokyo-night"
+auto_switch = false
+
+[keys]
+switch_workspace = "ctrl+1..9"
+switch_tab = "alt+1..9"
+focus_pane_left = ["prefix+left", "ctrl+alt+left"]
+focus_pane_down = ["prefix+down", "ctrl+alt+down"]
+focus_pane_up = ["prefix+up", "ctrl+alt+up"]
+focus_pane_right = ["prefix+right", "ctrl+alt+right"]
+split_vertical = ["prefix+v", "ctrl+alt+v"]
+split_horizontal = ["prefix+h", "ctrl+alt+h"]
+new_tab = ["prefix+c", "ctrl+t"]
+new_workspace = ["prefix+shift+n", "ctrl+n"]
+focus_agent = "ctrl+shift+1..9"
+
+[ui.sound]
+enabled = false

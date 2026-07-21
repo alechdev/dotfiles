@@ -97,7 +97,7 @@ config.pane_focus_follows_mouse = true
 -- copy-on-select: not a config field on this build; select + middle-click or Ctrl+Shift+C
 config.use_fancy_tab_bar = false
 config.show_tab_index_in_tab_bar = false
-config.tab_max_width = 28
+config.tab_max_width = 36
 
 local HOME = os.getenv('HOME') or ''
 
@@ -144,12 +144,31 @@ local function shorten_path(path)
 end
 
 local function tab_display_title(tab)
+  local pane = tab.active_pane
+  local title = pane.title or ''
+  local ssh_host = pane.user_vars and pane.user_vars.ssh_host
+
+  if ssh_host and ssh_host ~= '' then
+    -- Prefer explicit tab title if set
+    local custom = tab.tab_title and tab.tab_title ~= '' and tab.tab_title
+    local program = not shell_titles[title] and title or nil
+    local label = custom or program
+
+    if label then
+      return ssh_host .. ' · ' .. label
+    end
+
+    local cwd = path_from_cwd(pane.current_working_dir)
+    local path = shorten_path(cwd)
+    if path then
+      return ssh_host .. '  ' .. path
+    end
+    return ssh_host
+  end
+
   if tab.tab_title and tab.tab_title ~= '' then
     return tab.tab_title
   end
-
-  local pane = tab.active_pane
-  local title = pane.title or ''
 
   if shell_titles[title] then
     local cwd = path_from_cwd(pane.current_working_dir)
