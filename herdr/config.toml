@@ -1,3 +1,4 @@
+onboarding = false
 [theme]
 name = "tokyo-night"
 auto_switch = false
@@ -14,6 +15,13 @@ split_horizontal = ["prefix+h", "ctrl+alt+h"]
 new_tab = ["prefix+c", "ctrl+t"]
 new_workspace = ["prefix+shift+n", "ctrl+n"]
 focus_agent = "ctrl+shift+1..9"
+previous_workspace = "ctrl+alt+q"
+next_workspace = "ctrl+alt+e"
+next_tab = ["prefix+n", "ctrl+tab"]
+previous_tab = ["prefix+p", "ctrl+shift+tab"]
 
 [ui.sound]
 enabled = false
+
+[experimental]
+pane_history = false
